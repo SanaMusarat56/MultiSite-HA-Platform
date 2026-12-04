@@ -48,3 +48,16 @@ See docs/phase-01 to docs/phase-11.
 WireGuard keys, K3s token, VRRP and Grafana passwords live outside the repository (.gitignore).
 
 
+## My Changes (Sana Musarat)
+
+Forked from Wisam-Ibrahim/MultiSite-HA-Platform for course work. Changes made in `k8s/webapp.yaml`:
+
+1. **PodDisruptionBudget** (`webapp-pdb`, minAvailable 1): at least one webapp pod always stays up during node drain or maintenance.
+2. **Readiness probe**: traffic goes only to pods that answer HTTP on port 80.
+3. **Liveness probe**: a hung pod is restarted automatically.
+4. Web page heading now shows my name; replicas reduced from 3 to 2 to fit my VM.
+
+### Test results
+- Both pods 1/1 Running, probes visible in `kubectl describe pod`.
+- `curl localhost:30080` x6 was answered by both pods (load balancing).
+- Deleted one pod: a new pod was created in about 19 seconds and the site kept answering (self-healing).
